@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My E-Commerce Portal</title>
+<style>
+body { font-family: Arial; margin: 0; background: #f2f2f2; }
+nav { background: #222; color: white; padding: 10px; }
+nav a { color: white; margin-right: 15px; cursor: pointer; }
+section { padding: 20px; display: none; }
+.card { background: white; padding: 15px; margin: 10px 0; border-radius: 6px; }
+input, textarea { width: 100%; padding: 8px; margin: 6px 0; }
+button { padding: 8px 12px; background: black; color: white; border: none; cursor: pointer; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a onclick="show('home')">Home</a>
+  <a onclick="show('products')">Products</a>
+  <a onclick="show('orders')">Orders</a>
+  <a onclick="show('wishlist')">Wishlist</a>
+  <a onclick="show('reviews')">Reviews</a>
+  <a onclick="show('support')">Customer Care</a>
+  <a onclick="show('report')">Reporting</a>
+  <a onclick="show('about')">About</a>
+  <a onclick="show('contact')">Contact</a>
+  <a onclick="show('auth')">Login/Register</a>
+</nav>
+
+<h2 style="padding: 20px;">E-Commerce Portal (Student Version)</h2>
+
+<!-- PAGES -->
+<section id="home" style="display:block;">
+  <div class="card">
+    <h3>Welcome</h3>
+    <p>This is a simple e-commerce website for assignment purposes.</p>
+  </div>
+</section>
+
+<section id="products">
+  <h3>Products</h3>
+  <div class="card">
+    <p>Wireless Earbuds – ₹999</p>
+    <button onclick="addWishlist('Wireless Earbuds')">Add to Wishlist</button>
+    <button onclick="placeOrder('Wireless Earbuds')">Buy</button>
+  </div>
+  <div class="card">
+    <p>Smart Watch – ₹1499</p>
+    <button onclick="addWishlist('Smart Watch')">Add to Wishlist</button>
+    <button onclick="placeOrder('Smart Watch')">Buy</button>
+  </div>
+</section>
+
+<section id="orders">
+  <h3>Your Orders</h3>
+  <div id="ordersList"></div>
+</section>
+
+<section id="wishlist">
+  <h3>Your Wishlist</h3>
+  <div id="wishlistList"></div>
+</section>
+
+<section id="reviews">
+  <h3>Reviews</h3>
+  <textarea id="reviewText" placeholder="Write something..."></textarea>
+  <button onclick="addReview()">Post</button>
+  <div id="reviewsList"></div>
+</section>
+
+<section id="support">
+  <h3>Customer Care</h3>
+  <textarea id="ticketText" placeholder="Describe issue..."></textarea>
+  <button onclick="submitTicket()">Submit</button>
+</section>
+
+<section id="report">
+  <h3>Reporting</h3>
+  <div class="card">
+    <p>Total Orders: <span id="rOrders">0</span></p>
+    <p>Total Wishlist Items: <span id="rWishlist">0</span></p>
+    <p>Total Reviews: <span id="rReviews">0</span></p>
+    <p>Tickets Submitted: <span id="rTickets">0</span></p>
+  </div>
+</section>
+
+<section id="about">
+  <h3>About Us</h3>
+  <p>Made for college assignment. Very basic version.</p>
+</section>
+
+<section id="contact">
+  <h3>Contact Us</h3>
+  <p>Email: student@example.com</p>
+</section>
+
+<section id="auth">
+  <h3>Register / Login</h3>
+  <input id="regName" placeholder="Name">
+  <input id="regEmail" placeholder="Email">
+  <input id="regPass" placeholder="Password" type="password">
+  <button onclick="registerUser()">Register</button>
+
+  <hr>
+
+  <input id="logEmail" placeholder="Email">
+  <input id="logPass" placeholder="Password" type="password">
+  <button onclick="loginUser()">Login</button>
+
+  <p id="authMsg"></p>
+</section>
+
+<script>
+function show(id) {
+  document.querySelectorAll('section').forEach(s => s.style.display = 'none');
+  document.getElementById(id).style.display = 'block';
+}
+
+let orders = [];
+let wishlist = [];
+let reviews = [];
+let tickets = [];
+
+function placeOrder(item) {
+  orders.push(item);
+  updateOrders();
+  updateReport();
+}
+
+function addWishlist(item) {
+  wishlist.push(item);
+  updateWishlist();
+  updateReport();
+}
+
+function addReview() {
+  const text = document.getElementById("reviewText").value;
+  if (text.length < 3) return alert("Too short.");
+  reviews.push(text);
+  updateReviews();
+  updateReport();
+}
+
+function submitTicket() {
+  tickets.push(document.getElementById("ticketText").value);
+  updateReport();
+  alert("Ticket Submitted");
+}
+
+function updateOrders() {
+  document.getElementById("ordersList").innerHTML =
+    orders.map(o => `<div class='card'>${o}</div>`).join('');
+}
+
+function updateWishlist() {
+  document.getElementById("wishlistList").innerHTML =
+    wishlist.map(w => `<div class='card'>${w}</div>`).join('');
+}
+
+function updateReviews() {
+  document.getElementById("reviewsList").innerHTML =
+    reviews.map(r => `<div class='card'>${r}</div>`).join('');
+}
+
+function updateReport() {
+  document.getElementById("rOrders").innerText = orders.length;
+  document.getElementById("rWishlist").innerText = wishlist.length;
+  document.getElementById("rReviews").innerText = reviews.length;
+  document.getElementById("rTickets").innerText = tickets.length;
+}
+
+function registerUser() {
+  const n = regName.value.trim();
+  const e = regEmail.value.trim();
+  const p = regPass.value.trim();
+
+  if (n.length < 3) return alert("Name too short.");
+  if (!e.includes("@")) return alert("Invalid email.");
+  if (p.length < 6) return alert("Weak password.");
+
+  authMsg.innerText = "Registered successfully!";
+}
+
+function loginUser() {
+  if (logEmail.value.includes("@") && logPass.value.length >= 6)
+    authMsg.innerText = "Login successful!";
+  else
+    authMsg.innerText = "Invalid credentials.";
+}
+</script>
+
+</body>
+</html>
